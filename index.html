@@ -387,7 +387,7 @@
 
                             <!-- Social Buttons -->
                             <div class="flex flex-wrap gap-3 pt-2">
-                                <a id="link-linkedin" href="" target="_blank" rel="noopener noreferrer" class="hidden flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
+                                <a id="link-linkedin" href="https://www.linkedin.com/in/amr-mohamed-97349940a/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border flex items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
                                     <i class="fa-brands fa-linkedin text-cyber-cyan text-lg"></i>
                                     LinkedIn
                                 </a>
@@ -492,8 +492,8 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-mono text-xs text-cyber-slate mb-1">LINKEDIN URL (Optional)</label>
-                        <input type="url" id="input-linkedin" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
+                        <label class="block font-mono text-xs text-cyber-slate mb-1">LINKEDIN URL</label>
+                        <input type="url" id="input-linkedin" placeholder="https://www.linkedin.com/in/amr-mohamed-97349940a/" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                     </div>
                     <div>
                         <label class="block font-mono text-xs text-cyber-slate mb-1">GITHUB URL</label>
@@ -664,8 +664,7 @@
             document.getElementById('input-name').value = document.getElementById('display-name').textContent;
             document.getElementById('input-location').value = document.getElementById('display-location').textContent;
             document.getElementById('input-email').value = document.getElementById('display-email').textContent;
-            const currentLinkedin = document.getElementById('link-linkedin').getAttribute('href');
-            document.getElementById('input-linkedin').value = currentLinkedin || "";
+            document.getElementById('input-linkedin').value = document.getElementById('link-linkedin').href;
             document.getElementById('input-github').value = document.getElementById('link-github').href;
 
             const modal = document.getElementById('edit-modal');
@@ -684,12 +683,12 @@
             const name = document.getElementById('input-name').value.trim() || "Amr Mohamed";
             const location = document.getElementById('input-location').value.trim() || "Egypt";
             const email = document.getElementById('input-email').value.trim() || "225086@eru.edu.eg";
-            const linkedin = document.getElementById('input-linkedin').value.trim();
+            const linkedin = document.getElementById('input-linkedin').value.trim() || "https://www.linkedin.com/in/amr-mohamed-97349940a/";
             const github = document.getElementById('input-github').value.trim() || "https://github.com/Oopu3";
 
             const profileData = { name, location, email, linkedin, github };
             try {
-                localStorage.setItem('dfir_portfolio_profile_amr', JSON.stringify(profileData));
+                localStorage.setItem('dfir_portfolio_profile_amr_v2', JSON.stringify(profileData));
             } catch (e) {}
             applyProfileData(profileData);
             closeEditModal();
@@ -701,22 +700,13 @@
             document.getElementById('footer-name').textContent = data.name;
             document.getElementById('display-location').textContent = data.location;
             document.getElementById('display-email').textContent = data.email;
+            document.getElementById('link-linkedin').href = data.linkedin;
             document.getElementById('link-github').href = data.github;
-
-            const linkedinBtn = document.getElementById('link-linkedin');
-            if (data.linkedin && data.linkedin.startsWith('http')) {
-                linkedinBtn.href = data.linkedin;
-                linkedinBtn.classList.remove('hidden');
-                linkedinBtn.classList.add('flex');
-            } else {
-                linkedinBtn.classList.add('hidden');
-                linkedinBtn.classList.remove('flex');
-            }
         }
 
         function loadSavedProfile() {
             try {
-                const saved = localStorage.getItem('dfir_portfolio_profile_amr');
+                const saved = localStorage.getItem('dfir_portfolio_profile_amr_v2');
                 if (saved) {
                     applyProfileData(JSON.parse(saved));
                 }

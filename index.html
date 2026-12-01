@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DFIR Portfolio | Cybersecurity & Digital Forensics</title>
+    <title>Amr Mohamed | Cybersecurity & Digital Forensics Portfolio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -45,7 +45,6 @@
                 radial-gradient(circle at 15% 50%, rgba(0, 245, 212, 0.04), transparent 25%),
                 radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
         }
-        /* Subtle cyber grid background */
         .cyber-grid {
             background-size: 40px 40px;
             background-image: 
@@ -68,7 +67,6 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -86,7 +84,7 @@
 </head>
 <body class="font-sans antialiased selection:bg-cyber-emerald selection:text-cyber-bg">
 
-    <!-- Toast Notification Banner (Replaces alert) -->
+    <!-- Toast Notification Banner -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-cyber-card border border-cyber-emerald text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
             <i class="fa-solid fa-circle-check text-cyber-emerald"></i>
@@ -104,7 +102,7 @@
                         <i class="fa-solid fa-shield-halved text-lg"></i>
                     </div>
                     <span class="font-mono font-bold text-lg tracking-tight text-white">
-                        DFIR<span class="text-cyber-emerald">.SEC</span>
+                        AMR<span class="text-cyber-emerald">.DFIR</span>
                     </span>
                 </a>
 
@@ -123,7 +121,6 @@
                         <i class="fa-solid fa-user-pen"></i>
                         <span class="hidden sm:inline">Customize Profile</span>
                     </button>
-                    <!-- Mobile Menu Toggle -->
                     <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-cyber-slate hover:text-white hover:bg-cyber-card">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
@@ -148,12 +145,12 @@
                 <!-- Terminal Prompt Badge -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyber-card border border-cyber-border mb-6">
                     <span class="w-2 h-2 rounded-full bg-cyber-emerald animate-pulse"></span>
-                    <code class="font-mono text-xs sm:text-sm text-cyber-emerald">root@dfir-lab:~# <span id="typing-text" class="text-gray-200">whoami</span><span class="terminal-cursor"></span></code>
+                    <code class="font-mono text-xs sm:text-sm text-cyber-emerald">amr@dfir-lab:~# <span id="typing-text" class="text-gray-200">whoami</span><span class="terminal-cursor"></span></code>
                 </div>
 
                 <!-- Main Headline -->
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
-                    Hi, I'm <span id="display-name" class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-emerald to-cyber-cyan">Your Name</span>
+                    Hi, I'm <span id="display-name" class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-emerald to-cyber-cyan">Amr Mohamed</span>
                 </h1>
 
                 <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-300 mb-6 leading-snug">
@@ -161,7 +158,7 @@
                 </h2>
 
                 <p class="text-base sm:text-lg text-cyber-slate max-w-2xl mb-8 leading-relaxed">
-                    Specializing in digital evidence acquisition, forensic artifact analysis, incident timeline reconstruction, and NIST-compliant media sanitization. Based in <span id="display-location" class="text-white font-medium">Egypt</span>.
+                    Specializing in digital evidence acquisition, forensic artifact analysis, incident timeline reconstruction, and NIST-compliant media sanitization at <strong class="text-white">Egyptian Russian University (ERU)</strong>. Based in <span id="display-location" class="text-white font-medium">Egypt</span>.
                 </p>
 
                 <!-- CTA Buttons -->
@@ -213,7 +210,7 @@
                         Bridging Technical Forensics with Legal & Ethical Precision
                     </h2>
                     <p class="text-cyber-slate leading-relaxed">
-                        I am a Cybersecurity Undergraduate student at the <strong class="text-white">Faculty of Artificial Intelligence — Cybersecurity Department</strong>. My academic and practical focus centers on Digital Forensics, Incident Response (DFIR), and Security Operations.
+                        I am a Cybersecurity Undergraduate student at the <strong class="text-white">Faculty of Artificial Intelligence — Cybersecurity Department</strong>, <strong class="text-white">Egyptian Russian University (ERU)</strong>. My academic and practical focus centers on Digital Forensics, Incident Response (DFIR), and Security Operations.
                     </p>
                     <p class="text-cyber-slate leading-relaxed">
                         Through intensive lab design, open-source incident investigations, and framework mapping, I adhere strictly to forensic soundness—ensuring every piece of evidence is acquired, hashed, preserved, and documented to withstand technical and legal scrutiny.
@@ -248,12 +245,14 @@
                                 <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
                                 <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
                             </div>
-                            <span class="font-mono text-xs text-cyber-slate">investigator_profile.json</span>
+                            <span class="font-mono text-xs text-cyber-slate">amr_profile.json</span>
                             <div class="w-10"></div>
                         </div>
                         <!-- Terminal Content -->
                         <div class="p-6 font-mono text-xs sm:text-sm space-y-3 overflow-x-auto">
                             <p class="text-cyber-slate">{</p>
+                            <p class="pl-4"><span class="text-cyber-cyan">"investigator"</span>: <span class="text-emerald-300">"Amr Mohamed"</span>,</p>
+                            <p class="pl-4"><span class="text-cyber-cyan">"university"</span>: <span class="text-emerald-300">"Egyptian Russian University (ERU)"</span>,</p>
                             <p class="pl-4"><span class="text-cyber-cyan">"faculty"</span>: <span class="text-emerald-300">"Faculty of Artificial Intelligence"</span>,</p>
                             <p class="pl-4"><span class="text-cyber-cyan">"department"</span>: <span class="text-emerald-300">"Cybersecurity Department"</span>,</p>
                             <p class="pl-4"><span class="text-cyber-cyan">"focus_areas"</span>: [</p>
@@ -262,7 +261,6 @@
                             <p class="pl-8 text-amber-300">"Incident Timeline Reconstruction",</p>
                             <p class="pl-8 text-amber-300">"NIST SP 800-88 Media Sanitization"</p>
                             <p class="pl-4">],</p>
-                            <p class="pl-4"><span class="text-cyber-cyan">"methodology"</span>: <span class="text-emerald-300">"Evidence-Based Reasoning"</span>,</p>
                             <p class="pl-4"><span class="text-cyber-cyan">"status"</span>: <span class="text-cyber-emerald">"Ready for DFIR / SOC Internships"</span></p>
                             <p class="text-cyber-slate">}</p>
                         </div>
@@ -285,7 +283,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Category 1: Forensic Acquisition & Analysis -->
+                <!-- Category 1 -->
                 <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-emerald/50 transition-all">
                     <div class="w-12 h-12 rounded-xl bg-cyber-emerald/10 border border-cyber-emerald/30 flex items-center justify-center text-cyber-emerald mb-6">
                         <i class="fa-solid fa-hard-drive text-xl"></i>
@@ -302,7 +300,7 @@
                     </div>
                 </div>
 
-                <!-- Category 2: Network & Incident Investigation -->
+                <!-- Category 2 -->
                 <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-cyan/50 transition-all">
                     <div class="w-12 h-12 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan/30 flex items-center justify-center text-cyber-cyan mb-6">
                         <i class="fa-solid fa-network-wired text-xl"></i>
@@ -318,7 +316,7 @@
                     </div>
                 </div>
 
-                <!-- Category 3: Standards & Governance -->
+                <!-- Category 3 -->
                 <div id="standards" class="p-6 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyber-emerald/50 transition-all">
                     <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
                         <i class="fa-solid fa-scale-balanced text-xl"></i>
@@ -354,9 +352,7 @@
             </div>
 
             <!-- 4 Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
-                <!-- Project cards are rendered dynamically via JavaScript for clean modal integration -->
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid"></div>
         </div>
     </section>
 
@@ -382,7 +378,7 @@
                             <div class="flex items-center justify-between p-3.5 rounded-xl bg-cyber-bg border border-cyber-border">
                                 <div class="flex items-center gap-3 overflow-hidden">
                                     <i class="fa-solid fa-envelope text-cyber-emerald"></i>
-                                    <span id="display-email" class="font-mono text-xs sm:text-sm text-gray-200 truncate">your.email@example.com</span>
+                                    <span id="display-email" class="font-mono text-xs sm:text-sm text-gray-200 truncate">225086@eru.edu.eg</span>
                                 </div>
                                 <button onclick="copyField('display-email', 'Email address')" class="px-3 py-1.5 rounded-lg bg-cyber-card hover:bg-cyber-cardHover text-xs font-mono text-cyber-cyan border border-cyber-border shrink-0 cursor-pointer">
                                     <i class="fa-regular fa-copy mr-1"></i> Copy
@@ -391,13 +387,13 @@
 
                             <!-- Social Buttons -->
                             <div class="flex flex-wrap gap-3 pt-2">
-                                <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border flex items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
+                                <a id="link-linkedin" href="" target="_blank" rel="noopener noreferrer" class="hidden flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
                                     <i class="fa-brands fa-linkedin text-cyber-cyan text-lg"></i>
                                     LinkedIn
                                 </a>
-                                <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border flex items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
+                                <a id="link-github" href="https://github.com/Oopu3" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-cyber-bg hover:bg-cyber-cardHover border border-cyber-border flex items-center justify-center gap-2 text-sm font-semibold text-white transition-all">
                                     <i class="fa-brands fa-github text-cyber-emerald text-lg"></i>
-                                    GitHub
+                                    GitHub (@Oopu3)
                                 </a>
                             </div>
                         </div>
@@ -415,7 +411,7 @@
                         </div>
                         <div>
                             <label class="block font-mono text-xs text-cyber-slate mb-1.5">TRANSMISSION_MESSAGE</label>
-                            <textarea rows="3" required placeholder="Hello, I reviewed your Digital Forensics case studies..." class="w-full px-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald"></textarea>
+                            <textarea rows="3" required placeholder="Hello Amr, I reviewed your Digital Forensics case studies..." class="w-full px-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald"></textarea>
                         </div>
                         <button type="submit" class="w-full py-3 rounded-xl bg-cyber-emerald text-cyber-bg font-bold text-sm hover:bg-emerald-300 transition-all cursor-pointer flex items-center justify-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i>
@@ -430,7 +426,7 @@
     <!-- Footer -->
     <footer class="py-8 border-t border-cyber-border text-center text-xs sm:text-sm text-cyber-slate font-mono">
         <div class="max-w-7xl mx-auto px-4">
-            <p>Designed for Digital Forensics & Cybersecurity Excellence | <span id="footer-name" class="text-cyber-emerald">Your Name</span> &copy; 2026</p>
+            <p>Designed for Digital Forensics & Cybersecurity Excellence | <span id="footer-name" class="text-cyber-emerald">Amr Mohamed</span> &copy; 2026</p>
         </div>
     </footer>
 
@@ -484,24 +480,24 @@
             <form onsubmit="saveProfileChanges(event)" class="p-6 space-y-4">
                 <div>
                     <label class="block font-mono text-xs text-cyber-slate mb-1">FULL NAME</label>
-                    <input type="text" id="input-name" placeholder="e.g., Ahmed Mohamed" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
+                    <input type="text" id="input-name" placeholder="Amr Mohamed" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                 </div>
                 <div>
                     <label class="block font-mono text-xs text-cyber-slate mb-1">LOCATION</label>
-                    <input type="text" id="input-location" placeholder="e.g., Cairo, Egypt" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
+                    <input type="text" id="input-location" placeholder="Egypt" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                 </div>
                 <div>
                     <label class="block font-mono text-xs text-cyber-slate mb-1">EMAIL ADDRESS</label>
-                    <input type="email" id="input-email" placeholder="e.g., ahmed.dfir@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
+                    <input type="email" id="input-email" placeholder="225086@eru.edu.eg" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-mono text-xs text-cyber-slate mb-1">LINKEDIN URL</label>
+                        <label class="block font-mono text-xs text-cyber-slate mb-1">LINKEDIN URL (Optional)</label>
                         <input type="url" id="input-linkedin" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                     </div>
                     <div>
                         <label class="block font-mono text-xs text-cyber-slate mb-1">GITHUB URL</label>
-                        <input type="url" id="input-github" placeholder="https://github.com/..." class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
+                        <input type="url" id="input-github" placeholder="https://github.com/Oopu3" class="w-full px-3.5 py-2 rounded-xl bg-cyber-bg border border-cyber-border text-sm text-white focus:outline-none focus:border-cyber-emerald">
                     </div>
                 </div>
                 <div class="pt-3 flex items-center justify-end gap-3">
@@ -514,7 +510,6 @@
 
     <!-- Application Logic -->
     <script>
-        // Case Study Data extracted directly from the Digital Forensics Student Activity Handbook
         const caseStudies = [
             {
                 id: "CASE-01",
@@ -604,7 +599,6 @@
             }
         ];
 
-        // Render Project Cards
         function renderProjects() {
             const grid = document.getElementById('projects-grid');
             grid.innerHTML = caseStudies.map((project, index) => `
@@ -642,7 +636,6 @@
             `).join('');
         }
 
-        // Project Modal Controls
         function openProjectModal(index) {
             const project = caseStudies[index];
             document.getElementById('modal-tag').textContent = project.id;
@@ -667,12 +660,12 @@
             modal.classList.remove('flex');
         }
 
-        // Customize Profile Modal Controls
         function openEditModal() {
             document.getElementById('input-name').value = document.getElementById('display-name').textContent;
             document.getElementById('input-location').value = document.getElementById('display-location').textContent;
             document.getElementById('input-email').value = document.getElementById('display-email').textContent;
-            document.getElementById('input-linkedin').value = document.getElementById('link-linkedin').href;
+            const currentLinkedin = document.getElementById('link-linkedin').getAttribute('href');
+            document.getElementById('input-linkedin').value = currentLinkedin || "";
             document.getElementById('input-github').value = document.getElementById('link-github').href;
 
             const modal = document.getElementById('edit-modal');
@@ -688,18 +681,16 @@
 
         function saveProfileChanges(event) {
             event.preventDefault();
-            const name = document.getElementById('input-name').value.trim() || "Your Name";
+            const name = document.getElementById('input-name').value.trim() || "Amr Mohamed";
             const location = document.getElementById('input-location').value.trim() || "Egypt";
-            const email = document.getElementById('input-email').value.trim() || "your.email@example.com";
-            const linkedin = document.getElementById('input-linkedin').value.trim() || "https://linkedin.com";
-            const github = document.getElementById('input-github').value.trim() || "https://github.com";
+            const email = document.getElementById('input-email').value.trim() || "225086@eru.edu.eg";
+            const linkedin = document.getElementById('input-linkedin').value.trim();
+            const github = document.getElementById('input-github').value.trim() || "https://github.com/Oopu3";
 
             const profileData = { name, location, email, linkedin, github };
             try {
-                localStorage.setItem('dfir_portfolio_profile', JSON.stringify(profileData));
-            } catch (e) {
-                // Ignore storage errors in sandboxed iframes
-            }
+                localStorage.setItem('dfir_portfolio_profile_amr', JSON.stringify(profileData));
+            } catch (e) {}
             applyProfileData(profileData);
             closeEditModal();
             showToast("Profile updated successfully!");
@@ -710,22 +701,28 @@
             document.getElementById('footer-name').textContent = data.name;
             document.getElementById('display-location').textContent = data.location;
             document.getElementById('display-email').textContent = data.email;
-            document.getElementById('link-linkedin').href = data.linkedin;
             document.getElementById('link-github').href = data.github;
+
+            const linkedinBtn = document.getElementById('link-linkedin');
+            if (data.linkedin && data.linkedin.startsWith('http')) {
+                linkedinBtn.href = data.linkedin;
+                linkedinBtn.classList.remove('hidden');
+                linkedinBtn.classList.add('flex');
+            } else {
+                linkedinBtn.classList.add('hidden');
+                linkedinBtn.classList.remove('flex');
+            }
         }
 
         function loadSavedProfile() {
             try {
-                const saved = localStorage.getItem('dfir_portfolio_profile');
+                const saved = localStorage.getItem('dfir_portfolio_profile_amr');
                 if (saved) {
                     applyProfileData(JSON.parse(saved));
                 }
-            } catch (e) {
-                // Ignore storage errors
-            }
+            } catch (e) {}
         }
 
-        // Copy to Clipboard Utility (Uses execCommand fallback for iframe compatibility)
         function copyField(elementId, label) {
             const text = document.getElementById(elementId).textContent;
             const tempInput = document.createElement('textarea');
@@ -741,14 +738,12 @@
             document.body.removeChild(tempInput);
         }
 
-        // Contact Form Handler
         function handleContactSubmit(event) {
             event.preventDefault();
             event.target.reset();
             showToast("Message logged! Ready for direct email follow-up.");
         }
 
-        // Toast Notification Utility
         function showToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = message;
@@ -758,13 +753,11 @@
             }, 3000);
         }
 
-        // Mobile Menu Toggle
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         }
 
-        // Terminal Typing Effect
         const commands = [
             "whoami",
             "autopsy --verify-image evidence.E01",
@@ -802,7 +795,6 @@
             setTimeout(typeTerminal, speed);
         }
 
-        // Close modals on Escape key or backdrop click
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeProjectModal();
@@ -818,7 +810,6 @@
             if (e.target.id === 'edit-modal') closeEditModal();
         });
 
-        // Initialize on load
         window.onload = function() {
             renderProjects();
             loadSavedProfile();

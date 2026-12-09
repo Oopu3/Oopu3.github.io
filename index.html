@@ -3,117 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amr Mohamed | Cybersecurity & Digital Forensics Research Portfolio</title>
-    <!-- Tailwind CSS -->
+    <title>Amr Mohamed | Cybersecurity & DFIR Research Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        cyber: {
-                            bg: '#0a0e17',
-                            card: '#111827',
-                            cardHover: '#1a2234',
-                            border: '#1f2937',
-                            emerald: '#00f5d4',
-                            cyan: '#38bdf8',
-                            slate: '#94a3b8'
-                        }
-                    }
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: { cyber: { bg: '#0a0e17', card: '#111827', border: '#1f2937', emerald: '#00f5d4', cyan: '#38bdf8', slate: '#94a3b8' } }
                 }
             }
         }
     </script>
     <style>
-        body {
-            background-color: #0a0e17;
-            color: #e2e8f0;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 245, 212, 0.04), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
-        }
-        .cyber-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
-        }
-        .glow-emerald {
-            box-shadow: 0 0 20px rgba(0, 245, 212, 0.15);
-        }
-        .glow-emerald:hover {
-            box-shadow: 0 0 28px rgba(0, 245, 212, 0.3);
-        }
-        .terminal-cursor::after {
-            content: '█';
-            animation: blink 1s step-end infinite;
-            color: #00f5d4;
-            margin-left: 4px;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0e17;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f2937;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f5d4;
-        }
+        body { background-color: #0a0e17; color: #e2e8f0; }
+        .cyber-grid { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(31,41,55,.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(31,41,55,.35) 1px, transparent 1px); }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyber-emerald selection:text-cyber-bg">
+<body class="font-sans antialiased">
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-cyber-card border border-cyber-emerald text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-            <i class="fa-solid fa-circle-check text-cyber-emerald"></i>
-            <span id="toast-message" class="text-sm font-mono">Updated!</span>
+    <!-- Navbar -->
+    <header class="fixed top-0 w-full z-40 bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-cyber-emerald/10 border border-cyber-emerald/40 flex items-center justify-center text-cyber-emerald">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="font-mono font-bold text-lg text-white">AMR<span class="text-cyber-emerald">.DFIR</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cyber-slate">
+                <a href="#about" class="hover:text-cyber-emerald">Profile</a>
+                <a href="#experience" class="hover:text-cyber-emerald">Certifications & Exp</a>
+                <a href="#research" class="hover:text-cyber-emerald">DFIR Research (4)</a>
+                <a href="#arsenal" class="hover:text-cyber-emerald">Arsenal</a>
+                <a href="#contact" class="hover:text-cyber-emerald">Contact</a>
+            </nav>
+            <button onclick="document.getElementById('cert-modal').classList.remove('hidden');document.getElementById('cert-modal').classList.add('flex')" class="px-3.5 py-2 rounded-lg bg-cyber-card border border-cyber-border text-xs font-mono text-cyber-cyan hover:border-cyber-cyan cursor-pointer">
+                + Add Cert/Exp
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="pt-28 pb-20 cyber-grid border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyber-card border border-cyber-border mb-6">
+                <span class="w-2 h-2 rounded-full bg-cyber-emerald animate-pulse"></span>
+                <code class="font-mono text-xs text-cyber-emerald">amr@dfir-lab:~# digital_forensics_portfolio --verified</code>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-4">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-emerald to-cyber-cyan">Amr Mohamed</span>
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-semibold text-gray-300 mb-6">
+                Cybersecurity Undergraduate | <span class="text-cyber-cyan">Digital Forensics & Incident Response (DFIR)</span>
+            </h2>
+            <p class="text-cyber-slate max-w-2xl mb-8 leading-relaxed">
+                Specializing in digital evidence acquisition, forensic artifact analysis, incident timeline reconstruction, and NIST-compliant media sanitization at <strong class="text-white">Egyptian Russian University (ERU)</strong> — Faculty of Artificial Intelligence.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#research" class="px-6 py-3.5 rounded-xl bg-cyber-emerald text-cyber-bg font-bold text-sm hover:bg-emerald-300 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Explore Full Research (4 Studies)
+                </a>
+                <a href="#experience" class="px-6 py-3.5 rounded-xl bg-cyber-card border border-cyber-border text-white font-semibold text-sm hover:border-cyber-cyan flex items-center gap-2">
+                    <i class="fa-solid fa-award text-cyber-cyan"></i> Certifications & Experience
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. Profile -->
+    <section id="about" class="py-16 bg-cyber-card/40 border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="font-mono text-xs text-cyber-emerald uppercase">01 // Investigator Profile</span>
+                <h2 class="text-3xl font-bold text-white">Forensic Soundness & Evidence Integrity</h2>
+                <p class="text-sm sm:text-base text-cyber-slate leading-relaxed">
+                    Cybersecurity student at <strong class="text-white">Egyptian Russian University (ERU)</strong>, Faculty of Artificial Intelligence, Cybersecurity Department. Focused on bit-stream forensic imaging, volatile memory inspection, OSINT timeline correlation, and NIST SP 800-88 compliant media disposal.
+                </p>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-cyber-bg border border-cyber-border p-5 font-mono text-xs space-y-2">
+                <p class="text-cyber-emerald font-bold border-b border-cyber-border pb-2">// STUDENT_METADATA.JSON</p>
+                <p><span class="text-cyber-cyan">"name"</span>: "Amr Mohamed",</p>
+                <p><span class="text-cyber-cyan">"university"</span>: "Egyptian Russian University (ERU)",</p>
+                <p><span class="text-cyber-cyan">"department"</span>: "Cybersecurity Department",</p>
+                <p><span class="text-cyber-cyan">"email"</span>: "225086@eru.edu.eg",</p>
+                <p><span class="text-cyber-cyan">"focus"</span>: "DFIR, SOC Operations & NIST Standards"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. Certifications & Experience -->
+    <section id="experience" class="py-16 border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-end mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-emerald uppercase">02 // Credentials & Track Record</span>
+                    <h2 class="text-3xl font-bold text-white mt-1">Certifications & Practical Experience</h2>
+                </div>
+                <button onclick="document.getElementById('cert-modal').classList.remove('hidden');document.getElementById('cert-modal').classList.add('flex')" class="px-4 py-2 rounded-xl bg-cyber-card border border-cyber-emerald/40 text-xs font-mono text-cyber-emerald cursor-pointer">
+                    + Add Certificate / Experience
+                </button>
+            </div>
+            <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 03. Full DFIR Research (4 Studies Inside Portfolio) -->
+    <section id="research" class="py-20 bg-cyber-card/30 border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-cyber-emerald uppercase">03 // Digital Forensics Research Deliverables</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Complete Standalone Research Studies</h2>
+                <p class="text-sm text-cyber-slate mt-2">Click any of the 4 research modules below to view the complete tables, KST matrices, lab SOPs, incident timeline, attack hypotheses, and sanitization certificate.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div id="tabs-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"></div>
+
+            <!-- Active Study View -->
+            <div id="study-viewer" class="rounded-3xl bg-cyber-bg border border-cyber-border p-6 sm:p-10 shadow-2xl"></div>
+        </div>
+    </section>
+
+    <!-- 04. Technical Arsenal -->
+    <section id="arsenal" class="py-16 border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="font-mono text-xs text-cyber-emerald uppercase">04 // Technical Stack</span>
+            <h2 class="text-3xl font-bold text-white mt-1 mb-8">Forensic Tools & Standards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-hard-drive text-cyber-emerald mr-2"></i>Disk & Memory Forensics</h3>
+                    <p class="text-xs text-cyber-slate mb-4">Bit-stream imaging, file carving, RAM dump inspection, and Windows artifact parsing.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">Autopsy</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">FTK Imager</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">The Sleuth Kit</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">Volatility</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border text-cyber-emerald">SIFT Workstation</span>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-network-wired text-cyber-cyan mr-2"></i>Network & Investigation</h3>
+                    <p class="text-xs text-cyber-slate mb-4">PCAP inspection, OSINT source reliability rating, and timeline correlation.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">Wireshark</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">Timeline Analysis</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">OSINT Verification</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border text-cyber-cyan">SHA-256 Hashing</span>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-scale-balanced text-purple-400 mr-2"></i>Standards & Governance</h3>
+                    <p class="text-xs text-cyber-slate mb-4">Workforce competency mapping and certified media disposal guidelines.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">NIST NICE Framework</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border">NIST SP 800-88</span>
+                        <span class="px-2.5 py-1 rounded bg-cyber-bg border border-cyber-border text-purple-300">Chain of Custody</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. Contact -->
+    <section id="contact" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+            <span class="font-mono text-xs text-cyber-emerald uppercase">05 // Connect</span>
+            <h2 class="text-3xl font-bold text-white">Get In Touch</h2>
+            <p class="text-sm text-cyber-slate">Email: <strong class="text-white font-mono">225086@eru.edu.eg</strong></p>
+            <div class="flex justify-center gap-4">
+                <a href="https://www.linkedin.com/in/amr-mohamed-97349940a/" target="_blank" class="px-6 py-3 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-cyan text-sm font-semibold text-white">
+                    <i class="fa-brands fa-linkedin text-cyber-cyan mr-2"></i>LinkedIn
+                </a>
+                <a href="https://github.com/Oopu3" target="_blank" class="px-6 py-3 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-emerald text-sm font-semibold text-white">
+                    <i class="fa-brands fa-github text-cyber-emerald mr-2"></i>GitHub (@Oopu3)
+                </a>
+            </div>
+            <p class="text-xs text-cyber-slate font-mono pt-6">Amr Mohamed &copy; 2026 | Digital Forensics & Cybersecurity Portfolio</p>
+        </div>
+    </section>
+
+    <!-- Add Cert Modal -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80">
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-cyber-border pb-3">
+                <h3 class="font-mono font-bold text-white text-sm">Add Certification / Experience</h3>
+                <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="text-cyber-slate hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addCert(event)" class="space-y-3 text-sm">
+                <select id="c-type" class="w-full p-2.5 rounded-xl bg-cyber-bg border border-cyber-border text-white">
+                    <option value="Certification">Certification / Course</option>
+                    <option value="Experience">Practical Experience / Lab</option>
+                </select>
+                <input id="c-title" required placeholder="Title (e.g., eJPT / SOC Analyst Lab)" class="w-full p-2.5 rounded-xl bg-cyber-bg border border-cyber-border text-white">
+                <input id="c-org" required placeholder="Issuer / Organization (e.g., Cisco / ERU)" class="w-full p-2.5 rounded-xl bg-cyber-bg border border-cyber-border text-white">
+                <input id="c-date" required placeholder="Date (e.g., 2026)" class="w-full p-2.5 rounded-xl bg-cyber-bg border border-cyber-border text-white">
+                <textarea id="c-desc" required rows="2" placeholder="Description..." class="w-full p-2.5 rounded-xl bg-cyber-bg border border-cyber-border text-white"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyber-emerald text-cyber-bg font-bold cursor-pointer">Save Item</button>
+            </form>
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    <header class="fixed top-0 w-full z-40 bg-cyber-bg/85 backdrop-blur-md border-b border-cyber-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-lg bg-cyber-emerald/10 border border-cyber-emerald/40 flex items-center justify-center text-cyber-emerald group-hover:bg-cyber-emerald group-hover:text-cyber-bg transition-all">
-                        <i class="fa-solid fa-shield-halved text-lg"></i>
+    <script>
+        const creds = [
+            { type: "Experience", title: "Digital Forensics & Incident Response (DFIR) Labs", org: "Faculty of Artificial Intelligence — ERU", date: "2025 – 2026", desc: "Executed forensic disk imaging, memory dump analysis, OSINT timeline reconstruction, and NIST SP 800-88 media sanitization." },
+            { type: "Certification", title: "Cybersecurity & Network Defense Fundamentals", org: "Cisco Networking Academy / Self-Paced", date: "2025", desc: "Hands-on packet inspection using Wireshark, endpoint log analysis, and incident triage workflows." },
+            { type: "Certification", title: "SIFT Forensic Workstation & Sleuth Kit Labs", org: "Practical DFIR Track", date: "2025", desc: "CLI disk analysis using mmls, fls, icat, cryptographic SHA-256 verification, and isolated VM lab setup." },
+            { type: "Experience", title: "NIST Cybersecurity Standards & Governance Research", org: "Cybersecurity Department — ERU", date: "2026", desc: "Competency mapping via NIST NICE Framework and authoring reproducible forensic Standard Operating Procedures." }
+        ];
+
+        const studies = [
+            {
+                badge: "RESEARCH 01", title: "1. NIST NICE Framework", sub: "Workforce & KST Analysis",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-cyber-border pb-4">
+                        <span class="font-mono text-xs text-cyber-emerald">NIST SP 800-181 // WORKFORCE ANALYSIS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Digital Forensics Workforce Analysis Based on NICE Framework</h3>
+                        <p class="text-xs text-cyber-slate mt-1">Official Reference: <a href="https://www.nist.gov/itl/applied-cybersecurity/nice" target="_blank" class="text-cyber-cyan underline">nist.gov/itl/applied-cybersecurity/nice</a></p>
                     </div>
-                    <span class="font-mono font-bold text-lg tracking-tight text-white">
-                        AMR<span class="text-cyber-emerald">.DFIR</span>
-                    </span>
-                </a>
+                    <p class="text-sm text-gray-300 leading-relaxed"><strong>1. Framework Overview:</strong> The NIST NICE Workforce Framework standardizes cybersecurity roles using Work Roles mapped to specific <strong>Knowledge (K)</strong>, <strong>Skills (S)</strong>, and <strong>Tasks (T)</strong> statements (KSTs) to eliminate job-title ambiguity and guide competency development.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-cyan block mb-1">1. Digital Forensics Analyst (IN-FOR-002)</strong>Acquires bit-stream forensic images, recovers deleted file system artifacts, analyzes memory/registry logs, and preserves Chain of Custody.</div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-cyan block mb-1">2. Cyber Defense Incident Responder (PR-CIR-001)</strong>Performs live incident triage, captures volatile RAM and PCAPs, identifies attacker TTPs, and executes containment.</div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-cyan block mb-1">3. Cyber Crime Investigator (IN-INV-001)</strong>Plans multi-source digital investigations, evaluates OSINT/log credibility, and compiles legally admissible evidence reports.</div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-emerald font-mono">
+                                <tr><th class="p-3">Work Role</th><th class="p-3">Knowledge (K)</th><th class="p-3">Skills (S)</th><th class="p-3">Tasks (T)</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">Digital Forensics Analyst (IN-FOR-002)</td><td class="p-3">K0060: OS & file systems (NTFS/ext4)<br>K0120: Evidence preservation rules</td><td class="p-3">S0047: Preserving evidence integrity<br>S0071: Bit-stream forensic imaging</td><td class="p-3">T0103: Acquire forensic disk images<br>T0179: Analyze timeline & registry artifacts</td></tr>
+                                <tr><td class="p-3 font-bold text-white">Incident Responder (PR-CIR-001)</td><td class="p-3">K0042: Incident handling procedures<br>K0161: Volatile memory structures</td><td class="p-3">S0054: Collecting volatile RAM/PCAPs<br>S0078: Identifying attacker IOCs</td><td class="p-3">T0023: Perform live host triage<br>T0164: Reconstruct attack vectors</td></tr>
+                                <tr><td class="p-3 font-bold text-white">Cyber Crime Investigator (IN-INV-001)</td><td class="p-3">K0115: Cyber laws & privacy ethics<br>K0132: Chain of custody standards</td><td class="p-3">S0066: Evaluating source reliability<br>S0121: Multi-source evidence correlation</td><td class="p-3">T0041: Draft evidence acquisition plans<br>T0145: Maintain chain of custody logs</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-emerald block mb-1">Entry-Level vs. Lab Experience:</strong><strong>Entry-Level Essentials:</strong> OS architecture, file systems, SHA-256 hashing, TCP/IP basics, and technical reporting.<br><strong>Requires Lab Practice:</strong> Hardware write-blocking, Volatility RAM analysis, Windows Registry/Prefetch parsing, and file carving.</div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-cyan block mb-1">Legal Admissibility & Certifications:</strong><strong>Legal Skills:</strong> Unbroken Chain of Custody, working only on verified copies, and separating facts from assumptions.<br><strong>Key Certifications:</strong> CompTIA Security+, GIAC GCFE, EC-Council CHFI, and EnCase EnCE.</div>
+                    </div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 02", title: "2. Forensic Lab Design", sub: "SOP & Environment Manual",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-cyber-border pb-4">
+                        <span class="font-mono text-xs text-cyber-cyan">PRACTICAL LAB SOP // DISK & FILE SYSTEM FORENSICS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Digital Forensics Laboratory Instruction & Environment Design</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-cyan block mb-1">1. Investigation Scenario:</strong>An employee is suspected of copying confidential R&D spreadsheets to an external USB drive prior to resignation and deleting the local files. Investigators examine <code>suspect_drive.E01</code> to prove staging, USB transfer, and deletion.</div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border"><strong class="text-cyber-emerald block mb-1">2. Lab Requirements & Isolation:</strong>Isolated SIFT Workstation & Windows VM (Host-Only network, zero internet), Read-Only Evidence Volume, FTK Imager, Autopsy, The Sleuth Kit, and Registry Explorer.</div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-emerald font-mono">
+                                <tr><th class="p-3">Step</th><th class="p-3">Procedure & Commands</th><th class="p-3">Verification & Expected Output</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">1. Hash Verification</td><td class="p-3 font-mono">sha256sum suspect_drive.E01<br>ftkimager --verify suspect_drive.E01</td><td class="p-3">Confirms image digest matches intake Chain of Custody log.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">2. Partition Mapping</td><td class="p-3 font-mono">mmls suspect_drive.E01<br>fls -r -p -o 2048 suspect_drive.E01</td><td class="p-3">Locates NTFS partition at sector 2048 and lists deleted entries.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">3. Recycle Bin & Carving</td><td class="p-3">Inspect <code>$Recycle.Bin</code> (<code>$I</code> & <code>$R</code> files) in Autopsy.</td><td class="p-3">Recovers deleted file + exact deletion timestamp from <code>$I</code> metadata.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">4. USB & LNK Correlation</td><td class="p-3">Examine <code>SYSTEM\Enum\USBSTOR</code> and user <code>Recent\*.lnk</code>.</td><td class="p-3">Proves USB device insertion 12 minutes before file deletion.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cyber-card border border-cyber-cyan/40 text-xs text-gray-300"><strong class="text-cyber-cyan font-mono">PEER-VALIDATION IMPROVEMENT:</strong> Independent peer testing highlighted missing instructions on identifying NTFS partition offsets before running CLI Sleuth Kit tools; updated SOP to mandate <code>mmls</code> first.</div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 03 (30%)", title: "3. 6th of October Incident", sub: "Case Investigation (30%)",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-cyber-border pb-4">
+                        <span class="font-mono text-xs text-amber-300">CASE INVESTIGATION (30% WEIGHT) // OSINT & HYPOTHESIS ANALYSIS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Forensic Investigation: 6th of October District Advertising Incident</h3>
+                        <p class="text-xs text-cyber-slate mt-1">Strict adherence to verified public reports; zero fabricated details and zero unauthorized system interaction.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-cyan font-mono">
+                                <tr><th class="p-3">Source ID</th><th class="p-3">Source Type</th><th class="p-3">Obtained Information</th><th class="p-3">Reliability</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-mono text-cyber-emerald">S01</td><td class="p-3">Public Eyewitness Videos</td><td class="p-3">Visual proof of unauthorized content displayed on an outdoor screen in 6th of October District.</td><td class="p-3 text-emerald-300">Medium-High</td></tr>
+                                <tr><td class="p-3 font-mono text-cyber-emerald">S02</td><td class="p-3">Verified Local Press Reports</td><td class="p-3">Corroborated location, public reporting window, and immediate disconnection of the display.</td><td class="p-3 text-emerald-300">High</td></tr>
+                                <tr><td class="p-3 font-mono text-cyber-emerald">S03</td><td class="p-3">Official Authority Statements</td><td class="p-3">Confirmed administrative shutdown of the screen and launch of formal investigation.</td><td class="p-3 text-emerald-300">High</td></tr>
+                                <tr><td class="p-3 font-mono text-cyber-emerald">S04</td><td class="p-3">Unverified Social Commentary</td><td class="p-3">Unsubstantiated attribution claims lacking technical proof (excluded from facts).</td><td class="p-3 text-red-300">Low</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-emerald font-mono">
+                                <tr><th class="p-3">Evidence ID</th><th class="p-3">Target System</th><th class="p-3">Forensic Artifacts</th><th class="p-3">Acquisition & Chain of Custody</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-mono">EV-01</td><td class="p-3 font-bold text-white">Advertising CMS Server</td><td class="p-3">Auth logs, upload audit trail, playlist DB</td><td class="p-3">Authorized logical snapshot + SHA-256 hash</td></tr>
+                                <tr><td class="p-3 font-mono">EV-02</td><td class="p-3 font-bold text-white">Display Media Controller</td><td class="p-3">Local storage image, cached media, <code>USBSTOR</code></td><td class="p-3">Hardware write-blocked <code>.E01</code> image + CoC log</td></tr>
+                                <tr><td class="p-3 font-mono">EV-03</td><td class="p-3 font-bold text-white">Router / 4G-LTE Modem</td><td class="p-3">Firewall logs, inbound VPN/RDP/VNC sessions</td><td class="p-3">Read-only syslog export synced to UTC NTP</td></tr>
+                                <tr><td class="p-3 font-mono">EV-04</td><td class="p-3 font-bold text-white">Surrounding CCTV</td><td class="p-3">Footage of physical cabinet & maintenance port</td><td class="p-3">Native DVR export + SHA-256 verification</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border space-y-2">
+                            <strong class="text-cyber-cyan font-mono block">INCIDENT TIMELINE</strong>
+                            <p><strong>T1 (Pre-Incident — Medium):</strong> Unauthorized media pushed to controller queue.</p>
+                            <p><strong>T2 (Active Display — High):</strong> Anomalous ad visible publicly on screen (S01, S02).</p>
+                            <p><strong>T3 (Public Report — High):</strong> Citizens record & share footage online (S01).</p>
+                            <p><strong>T4 (Containment — High):</strong> Authorities cut power/network feed & open inquiry (S03).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border space-y-2">
+                            <strong class="text-cyber-emerald font-mono block">3 TECHNICAL HYPOTHESES (UNCONFIRMED)</strong>
+                            <p><strong>H1 (CMS Credential Compromise):</strong> Exposed admin panel or weak credentials used to upload media (verify via CMS IP logs).</p>
+                            <p><strong>H2 (Controller Remote Exposure):</strong> Unpatched VNC/RDP/API exposed on cellular modem (verify via router NAT logs).</p>
+                            <p><strong>H3 (Physical USB / Insider Error):</strong> Local maintenance port access or operator playlist error (verify via CCTV & <code>USBSTOR</code>).</p>
+                        </div>
+                    </div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 04", title: "4. NIST SP 800-88 Sanitization", sub: "Media Disposal & Cert",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-cyber-border pb-4">
+                        <span class="font-mono text-xs text-purple-300">NIST SP 800-88 REV. 1 // MEDIA SANITIZATION</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Storage Media Sanitization & Certification</h3>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-cyan font-mono">
+                                <tr><th class="p-3">Method</th><th class="p-3">Mechanism & Reuse</th><th class="p-3">Technical Limitations</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">Clear</td><td class="p-3">Logical overwrite of addressable sectors (e.g., 1-pass zero fill); media remains reusable.</td><td class="p-3">Cannot reach remapped bad sectors or SSD wear-leveling blocks.</td></tr>
+                                <tr><td class="p-3 font-bold text-cyber-emerald">Purge</td><td class="p-3">Firmware/cryptographic erasure (ATA Secure Erase / NVMe Sanitize); prevents lab recovery.</td><td class="p-3">Requires controller support; ineffective if hardware controller is damaged.</td></tr>
+                                <tr><td class="p-3 font-bold text-red-400">Destroy</td><td class="p-3">Physical shredding, pulverization, or incineration; zero reuse possible.</td><td class="p-3">Destroys hardware asset value; requires physical disposal safety.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-cyber-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-cyber-card text-cyber-emerald font-mono">
+                                <tr><th class="p-3">Device</th><th class="p-3">Selected Method</th><th class="p-3">NIST SP 800-88 Technical Justification</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-cyber-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">1. Magnetic HDD (WD 500GB)</td><td class="p-3 font-mono text-cyber-cyan font-bold">CLEAR</td><td class="p-3">Direct LBA-to-sector mapping allows full zero-overwrite (<code>dd</code>) for safe internal lab reuse.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">2. SATA SSD (Samsung 256GB)</td><td class="p-3 font-mono text-cyber-emerald font-bold">PURGE</td><td class="p-3">NAND wear-leveling requires firmware <strong>ATA Secure Erase</strong> to clear over-provisioned flash blocks.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">3. USB Flash Drive (16GB)</td><td class="p-3 font-mono text-red-400 font-bold">DESTROY</td><td class="p-3">Consumer USB controllers lack firmware Purge commands; physical destruction guarantees zero remnant data.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="rounded-2xl bg-cyber-card border-2 border-cyber-emerald/50 p-5 space-y-3 text-xs font-mono">
+                        <div class="flex justify-between items-center border-b border-cyber-border pb-2">
+                            <strong class="text-white text-sm">CERTIFICATE OF MEDIA SANITIZATION (NIST SP 800-88)</strong>
+                            <span class="text-cyber-emerald">ID: SAN-2026-088-01</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div><span class="text-cyber-slate block">DEVICE:</span>Samsung 870 EVO 256GB SSD</div>
+                            <div><span class="text-cyber-slate block">SERIAL:</span>S625NJ0R841920X (Test Drive)</div>
+                            <div><span class="text-cyber-slate block">METHOD:</span><span class="text-cyber-emerald">PURGE (ATA Secure Erase)</span></div>
+                            <div><span class="text-cyber-slate block">TOOL:</span>hdparm v9.65 (SIFT Linux)</div>
+                            <div><span class="text-cyber-slate block">VERIFICATION:</span>0x00 Sector Read + SHA-256</div>
+                            <div><span class="text-cyber-slate block">OPERATOR:</span>Amr Mohamed (225086)</div>
+                        </div>
+                    </div>
+                </div>`
+            }
+        ];
 
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cyber-slate">
-                    <a href="#about" class="hover:text-cyber-emerald transition-colors">Profile</a>
-                    <a href="#experience" class="hover:text-cyber-emerald transition-colors">Certifications & Exp</a>
-                    <a href="#research" class="hover:text-cyber-emerald transition-colors">DFIR Research (4)</a>
-                    <a href="#arsenal" class="hover:text-cyber-emerald transition-colors">Arsenal</a>
-                    <a href="#contact" class="hover:text-cyber-emerald transition-colors">Contact</a>
-                </nav>
+        let activeIdx = 0;
 
-                <div class="flex items-center gap-3">
-                    <button onclick="openEditModal()" class="px-3.5 py-2 rounded-lg bg-cyber-card hover:bg-cyber-cardHover border border-cyber-border text-xs sm:text-sm font-mono text-cyber-cyan flex items-center gap-2 transition-all cursor-pointer">
-                        <i class="fa-solid fa
+        function renderCreds() {
+            let list = creds;
+            try { const s = localStorage.getItem('amr_creds_v2'); if (s) list = JSON.parse(s); } catch(e){}
+            document.getElementById('cert-grid').innerHTML = list.map(c => `
+                <div class="p-5 rounded-2xl bg-cyber-card border border-cyber-border">
+                    <div class="flex justify-between text-xs font-mono mb-2">
+                        <span class="text-cyber-emerald">${c.type.toUpperCase()}</span>
+                        <span class="text-cyber-slate">${c.date}</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">${c.title}</h3>
+                    <p class="font-mono text-xs text-cyber-cyan mb-2">${c.org}</p>
+                    <p class="text-xs text-gray-300 leading-relaxed">${c.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function addCert(e) {
+            e.preventDefault();
+            let list = [...creds];
+            try { const s = localStorage.getItem('amr_creds_v2'); if (s) list = JSON.parse(s); } catch(err){}
+            list.unshift({
+                type: document.getElementById('c-type').value,
+                title: document.getElementById('c-title').value,
+                org: document.getElementById('c-org').value,
+                date: document.getElementById('c-date').value,
+                desc: document.getElementById('c-desc').value
+            });
+            try { localStorage.setItem('amr_creds_v2', JSON.stringify(list)); } catch(err){}
+            renderCreds();
+            e.target.reset();
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        function renderStudies() {
+            document.getElementById('tabs-bar').innerHTML = studies.map((s, i) => `
+                <button onclick="activeIdx=${i};renderStudies()" class="p-4 rounded-2xl border text-left transition-all cursor-pointer ${i === activeIdx ? 'bg-cyber-emerald/15 border-cyber-emerald text-white' : 'bg-cyber-bg border-cyber-border text-cyber-slate hover:text-white'}">
+                    <span class="font-mono text-[11px] block ${i === activeIdx ? 'text-cyber-emerald' : 'text-cyber-cyan'}">${s.badge}</span>
+                    <strong class="text-sm block mt-0.5">${s.title}</strong>
+                    <span class="font-mono text-[11px] opacity-75">${s.sub}</span>
+                </button>
+            `).join('');
+            document.getElementById('study-viewer').innerHTML = studies[activeIdx].content;
+        }
+
+        window.onload = function() { renderCreds(); renderStudies(); };
+    </script>
+</body>
+</html>
